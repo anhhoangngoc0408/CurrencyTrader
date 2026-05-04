@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CurrencyX - Chuyển đổi Tiền tệ Trực tuyến</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Work+Sans:wght@500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#dae2ff",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed-dim": "#b1c5ff",
+                        "tertiary-fixed": "#d9e2ff",
+                        "surface-variant": "#e1e3e4",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed": "#081a3c",
+                        "outline": "#727785",
+                        "error-container": "#ffdad6",
+                        "outline-variant": "#c1c6d6",
+                        "primary-container": "#006ce0",
+                        "secondary": "#3d5ca2",
+                        "on-primary-fixed": "#001a40",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#f3f4ff",
+                        "tertiary-container": "#606f95",
+                        "surface-tint": "#005bbf",
+                        "surface-container": "#edeeef",
+                        "primary": "#0054b2",
+                        "inverse-surface": "#2e3132",
+                        "tertiary": "#47577c",
+                        "surface": "#f8f9fa",
+                        "secondary-container": "#94b2fe",
+                        "on-secondary-container": "#204287",
+                        "on-surface": "#191c1d",
+                        "primary-fixed": "#d7e2ff",
+                        "background": "#f8f9fa",
+                        "primary-fixed-dim": "#acc7ff",
+                        "inverse-primary": "#acc7ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-fixed-variant": "#004492",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#b6c6f1",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-surface-variant": "#414754",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#37466a",
+                        "on-secondary-fixed": "#001946",
+                        "on-background": "#191c1d",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#f3f4ff",
+                        "on-secondary-fixed-variant": "#224489",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "64px",
+                        "container-max": "1200px",
+                        "base": "4px",
+                        "sm": "16px",
+                        "gutter": "24px",
+                        "xs": "8px",
+                        "md": "24px",
+                        "lg": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-sm": ["Work Sans"],
+                        "body-lg": ["Inter"],
+                        "label-md": ["Work Sans"],
+                        "headline-xl": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased">
+<!-- Top Navigation Bar -->
+<header class="bg-[#F7F8F9] dark:bg-slate-950 font-['Inter'] antialiased border-b border-slate-200 dark:border-slate-800 docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center px-6 h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[#006CE0] dark:text-blue-400" data-icon="currency_exchange">currency_exchange</span>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50">CurrencyX</span>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-[#006CE0] dark:text-blue-400 font-medium transition-transform active:scale-95" href="#">Convert</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-lg transition-all" href="#">Charts</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-lg transition-all" href="#">Alerts</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 px-3 py-2 rounded-lg transition-all" href="#">More</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="hidden md:block text-sm font-semibold text-primary hover:underline">Log In</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A professional user profile avatar showing a friendly male executive in a clean, high-key studio setting. The lighting is soft and corporate, reflecting the trust and security of a financial platform. The color palette is composed of soft greys and whites, maintaining a minimalist and modern light-mode aesthetic that fits a global fintech brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzMObwfyuDKk8Vq2Yo9rqkW4cmHKSwx8bQ3s8q_6IXk7kcJy6X_8IsYxrf4nEKUCQcX3quHy4cjxRxC5TDbWItyrU25RTDzzuAlXVol-h8QgPoxsRHm09J6tIGT3wDbjH94YTRKNXTRDYfZ07EM6TWM1mH52D7ZRUAu0qaZn7SdDCDsncR2zslvYR3nU5ixeNJoiK5-IHnAHvC7HPO_Z3YiKXEt_aQUVgAZjVTAEbqc4NA7LugwJ-j5IenGQRoDTPK0U4XyGt3jTXm"/>
+</div>
+</div>
+</div>
+</header>
+<main class="min-h-screen">
+<!-- Hero Section -->
+<section class="relative bg-primary py-xl overflow-hidden">
+<div class="absolute inset-0 opacity-10">
+<img alt="Financial Background" class="w-full h-full object-cover" data-alt="A sophisticated background for a financial dashboard featuring abstract data visualization patterns and global network connections. The visual style is clinical and professional, utilizing deep blues and subtle geometric overlays to evoke a sense of quiet authority and technological precision. Soft radial gradients create depth without adding visual noise, emphasizing a modern corporate aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0uiWnCg8klUaBuXbLybbRez_CYaupvIYcXbPLxgmfl0_Wn06YyfI8MMuF-h4dULu9AVOl4ehkSV7aceCWFK1sWHoWUW9jhH8khSAWMfHL4xeLe7NV1OD39HzsuPvVHlnVAN12bMfLgdgo1wxapooczqP_7w7ea40_erbe-XqS3zhm2vgzwsT-M6xI217gcjDiL2GNbLJXz5aGNjG1H-w-VMZlPEQjAQSEPLQBDpPKoR4R_LpdQ62exV8Ujo-z0aLMY4m2SGaRYeqJQ"/>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-gutter flex flex-col items-center text-center">
+<h1 class="font-headline-xl text-headline-xl text-on-primary mb-sm">
+                    Công cụ Chuyển đổi Tiền tệ Đáng tin cậy nhất Thế giới
+                </h1>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-2xl mb-lg">
+                    Kiểm tra tỷ giá trực tiếp, gửi tiền trực tuyến và theo dõi xu hướng thị trường với độ chính xác cao nhất.
+                </p>
+<!-- Main Conversion Widget -->
+<div class="w-full max-w-[1000px] bg-white rounded-xl shadow-[0px_8px_24px_rgba(0,17,51,0.08)] overflow-hidden border border-outline-variant/10">
+<!-- Widget Tabs -->
+<div class="flex border-b border-outline-variant/20">
+<button class="flex-1 py-md font-headline-md text-primary border-b-4 border-primary flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+                            Convert
+                        </button>
+<button class="flex-1 py-md font-headline-md text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+                            Send
+                        </button>
+<button class="flex-1 py-md font-headline-md text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+                            Charts
+                        </button>
+<button class="flex-1 py-md font-headline-md text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                            Alerts
+                        </button>
+</div>
+<!-- Widget Content -->
+<div class="p-lg">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md items-end">
+<!-- Amount -->
+<div class="md:col-span-3 text-left">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Số tiền</label>
+<div class="relative">
+<span class="absolute left-sm top-1/2 -translate-y-1/2 font-headline-md text-on-surface-variant">$</span>
+<input class="w-full pl-lg pr-sm py-sm rounded border border-outline-variant/40 font-headline-md focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" type="text" value="1.00"/>
+</div>
+</div>
+<!-- From -->
+<div class="md:col-span-4 text-left">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Từ</label>
+<div class="flex items-center gap-xs p-sm rounded border border-outline-variant/40 hover:border-primary cursor-pointer transition-all">
+<div class="w-8 h-6 bg-surface-container-highest overflow-hidden rounded-sm flex-shrink-0">
+<img alt="USD" class="w-full h-full object-cover" data-alt="Close-up of a United States flag with vivid colors and sharp details. The lighting is bright and clear, emphasizing the professional and reliable nature of the currency. The visual style is crisp and clean, suitable for a high-end financial application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFhzXfPHmiyJPnAU86XLj0hBOEWqfNdvEuq9TzgJUwH3ko-XYfvXp4L1qhDtz_5iLgZVcfCu_A6wJuAc8CzF46ULf42YgW9veUkDmEFw1-yf6C-OAS6jy5HIr4elojOYNDkRKEp7iLB21bxIjhVyxBIHGkdYpILQBB5lYE-kYBp3L0foYjcHzd4qLfyB9vp-A0o9jrptFXFntPhPQxjy-Wrz4gxuSiQRxomoO7Oj133VZcDcugYZlIBlaGu_8Sjf-iyqvO-Hfb53RX"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md leading-none">USD</span>
+<span class="font-label-sm text-on-surface-variant">Đô la Mỹ</span>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<!-- Swap Button -->
+<div class="md:col-span-1 flex justify-center pb-base">
+<button class="w-12 h-12 rounded-full border border-outline-variant/40 flex items-center justify-center text-primary hover:bg-primary-container/10 transition-transform active:scale-90">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+</button>
+</div>
+<!-- To -->
+<div class="md:col-span-4 text-left">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Sang</label>
+<div class="flex items-center gap-xs p-sm rounded border border-outline-variant/40 hover:border-primary cursor-pointer transition-all">
+<div class="w-8 h-6 bg-surface-container-highest overflow-hidden rounded-sm flex-shrink-0">
+<img alt="EUR" class="w-full h-full object-cover" data-alt="The European Union flag displayed with vibrant blue and gold colors under soft, even illumination. The image captures the flag with high clarity to represent stability and unity. The aesthetic is modern and professional, fitting into a corporate financial interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGjGC-nI4-x0q_GrjPhK8XXvF2k72kGFFGEHfCFLmyZnH-FmT6BgDSMhTKoBJg-RwarkzYTO1DCd16wGqPTgNWPcaxf5WjYEdmXpK85ssrNGH9uimdbTNhBQfhcXSOve_LgplgekhiEp1Bu3W1P0H8hB-fcwun3HOkLkkVpef38LzjQ5hAD_aetMl3iwIpYM66H7YaLYmn7-IQ5Gj5BSRIHB8B0dlxi75rpkLxecnbbU4iAPXgYeYnBdJgbrGlTTt9uSoiwj1knq0C"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-md leading-none">EUR</span>
+<span class="font-label-sm text-on-surface-variant">Euro</span>
+</div>
+<span class="material-symbols-outlined ml-auto text-outline" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Result Area -->
+<div class="mt-lg flex flex-col md:flex-row justify-between items-end gap-md">
+<div class="text-left w-full md:w-auto">
+<p class="font-headline-md text-on-surface-variant mb-xs">1.00 USD =</p>
+<p class="font-headline-xl text-headline-xl text-on-surface">0.947235 <span class="text-headline-md text-on-surface-variant">EUR</span></p>
+<p class="font-label-sm text-on-surface-variant mt-xs">Giữa thị trường tỷ giá lúc 12:45 UTC</p>
+</div>
+<div class="flex flex-col md:flex-row gap-sm w-full md:w-auto">
+<button class="px-md h-12 rounded border border-primary text-primary font-headline-md hover:bg-primary/5 transition-colors">
+                                    Theo dõi tỷ giá
+                                </button>
+<button class="px-xl h-12 rounded bg-primary text-on-primary font-headline-md hover:brightness-90 active:translate-y-[1px] transition-all">
+                                    Gửi tiền ngay
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Information Bento Grid -->
+<section class="max-w-7xl mx-auto px-gutter py-xl">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Rates Table -->
+<div class="md:col-span-2 bg-white rounded-xl border border-outline-variant/20 p-md overflow-hidden">
+<h3 class="font-headline-md text-headline-md mb-md">Tỷ giá hối đoái phổ biến</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/10 text-on-surface-variant">
+<th class="py-sm font-label-md">Đơn vị</th>
+<th class="py-sm font-label-md">Mua</th>
+<th class="py-sm font-label-md">Bán</th>
+<th class="py-sm font-label-md">Thay đổi</th>
+</tr>
+</thead>
+<tbody class="font-body-md">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-bold text-inverse-surface">USD/VND</td>
+<td class="py-sm">25,412.00</td>
+<td class="py-sm">25,480.00</td>
+<td class="py-sm text-error flex items-center">-0.02% <span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span></td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-bold text-inverse-surface">EUR/VND</td>
+<td class="py-sm">26,945.50</td>
+<td class="py-sm">27,102.00</td>
+<td class="py-sm text-[#00853a] flex items-center">+0.15% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-bold text-inverse-surface">JPY/VND</td>
+<td class="py-sm">165.20</td>
+<td class="py-sm">168.45</td>
+<td class="py-sm text-[#00853a] flex items-center">+0.08% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span></td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low transition-colors">
+<td class="py-sm font-bold text-inverse-surface">GBP/VND</td>
+<td class="py-sm">32,150.00</td>
+<td class="py-sm">32,380.00</td>
+<td class="py-sm text-error flex items-center">-0.11% <span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Quick Select Chips & Info -->
+<div class="flex flex-col gap-md">
+<div class="bg-white rounded-xl border border-outline-variant/20 p-md">
+<h3 class="font-headline-md text-headline-md mb-md">Truy cập nhanh</h3>
+<div class="flex flex-wrap gap-xs">
+<span class="px-sm py-xs bg-[#E6F0FC] text-[#006CE0] rounded-full font-label-md cursor-pointer hover:bg-[#D1E5F9]">USD to EUR</span>
+<span class="px-sm py-xs bg-[#E6F0FC] text-[#006CE0] rounded-full font-label-md cursor-pointer hover:bg-[#D1E5F9]">EUR to GBP</span>
+<span class="px-sm py-xs bg-[#E6F0FC] text-[#006CE0] rounded-full font-label-md cursor-pointer hover:bg-[#D1E5F9]">AUD to USD</span>
+<span class="px-sm py-xs bg-[#E6F0FC] text-[#006CE0] rounded-full font-label-md cursor-pointer hover:bg-[#D1E5F9]">VND to USD</span>
+<span class="px-sm py-xs bg-[#E6F0FC] text-[#006CE0] rounded-full font-label-md cursor-pointer hover:bg-[#D1E5F9]">CNY to VND</span>
+</div>
+</div>
+<div class="bg-primary-container text-on-primary-container rounded-xl p-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-4xl" data-icon="info">info</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-xs">Bạn có biết?</h4>
+<p class="font-body-sm text-body-sm opacity-90">
+                                    Đăng ký tài khoản doanh nghiệp để nhận tỷ giá ưu đãi và phí giao dịch thấp hơn 0.5% cho các khoản thanh toán lớn.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Area (Visual Anchor) -->
+<footer class="bg-inverse-surface text-inverse-on-surface py-lg">
+<div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-4 gap-lg">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-xs mb-md">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="currency_exchange">currency_exchange</span>
+<span class="text-lg font-bold tracking-tight">CurrencyX</span>
+</div>
+<p class="font-body-sm opacity-70">Cung cấp dữ liệu tỷ giá hối đoái chính xác cho hơn 170 loại tiền tệ trên toàn cầu.</p>
+</div>
+<div>
+<h5 class="font-label-md mb-md">Sản phẩm</h5>
+<ul class="font-body-sm space-y-xs opacity-70">
+<li><a class="hover:text-primary-fixed" href="#">Ứng dụng di động</a></li>
+<li><a class="hover:text-primary-fixed" href="#">API Tỷ giá</a></li>
+<li><a class="hover:text-primary-fixed" href="#">Giải pháp Doanh nghiệp</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md mb-md">Hỗ trợ</h5>
+<ul class="font-body-sm space-y-xs opacity-70">
+<li><a class="hover:text-primary-fixed" href="#">Trung tâm Trợ giúp</a></li>
+<li><a class="hover:text-primary-fixed" href="#">Câu hỏi thường gặp</a></li>
+<li><a class="hover:text-primary-fixed" href="#">Liên hệ chúng tôi</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-label-md mb-md">Pháp lý</h5>
+<ul class="font-body-sm space-y-xs opacity-70">
+<li><a class="hover:text-primary-fixed" href="#">Chính sách bảo mật</a></li>
+<li><a class="hover:text-primary-fixed" href="#">Điều khoản dịch vụ</a></li>
+</ul>
+</div>
+</div>
+</footer>
+<!-- Bottom Navigation Bar (Mobile only) -->
+<nav class="md:hidden bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-16 pb-safe shadow-[0_-4px_12px_rgba(0,17,51,0.04)]">
+<button class="flex flex-col items-center justify-center text-[#006CE0] dark:text-blue-400 pt-1 transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="swap_horiz" style="font-variation-settings: 'FILL' 1;">swap_horiz</span>
+<span class="font-['Inter'] text-xs font-medium">Convert</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 pt-1 hover:text-[#005bbd] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="show_chart">show_chart</span>
+<span class="font-['Inter'] text-xs font-medium">Charts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 pt-1 hover:text-[#005bbd] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="font-['Inter'] text-xs font-medium">Alerts</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 pt-1 hover:text-[#005bbd] transition-colors duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+<span class="font-['Inter'] text-xs font-medium">More</span>
+</button>
+</nav>
+</body></html>
